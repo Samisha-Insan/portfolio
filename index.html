@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amisha | Backend Architect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-deep: #0a0a0c;
+            --surface: #16161a;
+            --primary: #8b5cf6;
+            --primary-hover: #7c3aed;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass: rgba(10, 10, 12, 0.85);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* --- DYNAMIC BACKGROUND CANVAS --- */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #111115 0%, #0a0a0c 100%);
+        }
+
+        /* NAVIGATION */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; }
+        .logo span { color: var(--primary); }
+
+        .nav-links { display: flex; list-style: none; gap: 2.5rem; }
+        .nav-links a { 
+            text-decoration: none; 
+            color: var(--text-muted); 
+            font-weight: 600; 
+            font-size: 0.9rem;
+            transition: 0.3s; 
+        }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+            position: relative;
+        }
+
+        .hero h1 { font-size: clamp(3.5rem, 10vw, 6rem); font-weight: 800; line-height: 1.1; }
+        .hero h1 span { color: var(--primary); }
+        .hero h2 { font-size: clamp(1.2rem, 4vw, 2.2rem); color: var(--text-main); margin: 1rem 0; min-height: 50px; font-weight: 400; }
+        .hero p { max-width: 650px; color: var(--text-muted); font-size: 1.15rem; margin-bottom: 2.5rem; }
+
+        /* REVEAL WRAPPER */
+        section { padding: 120px 10%; position: relative; z-index: 1; }
+        .section-header { text-align: left; margin-bottom: 4rem; }
+        .section-title { font-size: 2.8rem; font-weight: 800; }
+        .section-title span { color: var(--primary); }
+        .section-subtitle { color: var(--text-muted); font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* CARDS & GRID */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        
+        .card {
+            background: var(--surface);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            transition: all 0.4s ease;
+        }
+        .card:hover { 
+            border-color: var(--primary); 
+            transform: translateY(-8px);
+            background: rgba(22, 22, 26, 0.9);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .card i { font-size: 2rem; color: var(--primary); margin-bottom: 1.5rem; }
+        .card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* EXPERIENCE */
+        .exp-container { border-left: 2px solid var(--border); padding-left: 2rem; margin-left: 1rem; }
+        .exp-item { position: relative; margin-bottom: 4rem; }
+        .exp-item::before {
+            content: '';
+            position: absolute;
+            left: calc(-2rem - 6px);
+            top: 0;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--primary);
+        }
+        .exp-role { font-size: 1.4rem; font-weight: 700; color: var(--text-main); }
+        .exp-company { color: var(--primary); font-weight: 600; margin: 0.3rem 0; }
+        .exp-date { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem; display: block; }
+        .exp-details { color: var(--text-muted); list-style: none; }
+        .exp-details li { margin-bottom: 0.6rem; position: relative; padding-left: 1.2rem; }
+        .exp-details li::after { content: '→'; position: absolute; left: 0; color: var(--primary); }
+
+        /* TAGS */
+        .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+        .tag { 
+            background: rgba(255, 255, 255, 0.05); 
+            border: 1px solid var(--border);
+            color: var(--text-main); 
+            padding: 5px 14px; 
+            border-radius: 100px; 
+            font-size: 0.8rem; 
+            font-weight: 600; 
+        }
+
+        /* CONNECT */
+        .connect-box {
+            background: rgba(22, 22, 26, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 4rem;
+            border-radius: 30px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        .social-link {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            margin: 0 1.5rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .social-link:hover { color: var(--primary); transform: translateY(-5px); }
+
+        /* ANIMATIONS */
+        .reveal { opacity: 0; transform: translateY(40px); transition: 1s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            section { padding: 80px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <nav>
+        <div class="logo">AMISHA<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#hire-me">Values</a></li>
+            <li><a href="#experience">Career</a></li>
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#connect">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <p class="section-subtitle">Web Developer Portfolio</p>
+        <h1>I'm <span>Amisha.</span></h1>
+        <h2 id="typewriter"></h2>
+        <p>I specialize in building high-performance backend systems and scalable web applications using the PHP ecosystem.</p>
+    </section>
+
+    <section id="hire-me" class="reveal">
+        <div class="section-header">
+            <p class="section-subtitle">Core Philosophy</p>
+            <h2 class="section-title">Why <span>Hire Me?</span></h2>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <i class="fas fa-microchip"></i>
+                <h3>Full-Stack Proficiency</h3>
+                <p>Expertise in MVC architecture and modern tools like Vue.js to create seamless end-to-end experiences.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-server"></i>
+                <h3>API-First Design</h3>
+                <p>Focused on building and optimizing REST APIs that are both secure and scalable for high-traffic platforms.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-database"></i>
+                <h3>Query Optimization</h3>
+                <p>Advanced skills in MySQL database design and performance tuning to handle complex data structures efficiently.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="reveal">
+        <div class="section-header">
+            <p class="section-subtitle">Career Path</p>
+            <h2 class="section-title">Professional <span>Timeline</span></h2>
+        </div>
+        <div class="exp-container">
+            <div class="exp-item">
+                <span class="exp-role">PHP / Web Application Developer</span>
+                <div class="exp-company">Pansofic Solutions, Ambala Cantt</div>
+                <span class="exp-date">Oct 2024 — Apr 2026</span>
+                <ul class="exp-details">
+                    <li>Developed scalable web applications using Laravel and CodeIgniter.</li>
+                    <li>Designed MVC-based architecture for maintainable code.</li>
+                    <li>Built and optimized REST APIs for better performance.</li>
+                </ul>
+            </div>
+            <div class="exp-item">
+                <span class="exp-role">PHP Developer Trainee</span>
+                <div class="exp-company">Matrid Technologies, Mohali</div>
+                <span class="exp-date">Feb 2024 — Apr 2024</span>
+                <ul class="exp-details">
+                    <li>Gained hands-on experience in PHP and MySQL.</li>
+                    <li>Collaborated with team to develop scalable solutions.</li>
+                </ul>
+            </div>
+            <div class="exp-item">
+                <span class="exp-role">B.Tech in Computer Science</span>
+                <div class="exp-company">Ambala College of Engineering & Applied Research</div>
+                <span class="exp-date">Graduated 2024 | CGPA: 8.55 [cite: 44]</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="reveal">
+        <div class="section-header">
+            <p class="section-subtitle">Portfolio</p>
+            <h2 class="section-title">Live <span>Deployments</span></h2>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <h3>QuickQrscan</h3>
+                <p>A SaaS platform featuring customized admin dashboards and real-time modules like Live Orders.</p>
+                <div class="tag-cloud">
+                    <span class="tag">CodeIgniter</span> <span class="tag">Ajax</span> <span class="tag">Bootstrap</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3>TapToExplore</h3>
+                <p>Digital business profiling system with social integration and e-commerce capabilities.</p>
+                <div class="tag-cloud">
+                    <span class="tag">PHP</span> <span class="tag">jQuery</span> <span class="tag">Analytics Dashboard</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Jobyaari</h3>
+                <p>Dynamic job listing engine featuring category-based navigation and robust API backend logic.</p>
+                <div class="tag-cloud">
+                    <span class="tag">Laravel</span> <span class="tag">REST API</span> <span class="tag">MySQL</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="connect" class="reveal">
+        <div class="connect-box">
+            <p class="section-subtitle">Get In Touch</p>
+            <h2 class="section-title" style="margin-bottom: 2rem;">Let's <span>Connect.</span></h2>
+            
+            <div style="margin-bottom: 3rem;">
+                <a href="mailto:insanamisha@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
+                <a href="https://linkedin.com/in/amishaaanand" class="social-link" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="tel:+917494909749" class="social-link"><i class="fas fa-phone"></i></a>
+            </div>
+            
+            <p style="font-size: 0.9rem; color: var(--text-muted);">© 2026 Amisha | Computer Science & Engineering</p>
+        </div>
+    </section>
+
+    <script>
+        // --- DYNAMIC BACKGROUND PARTICLES ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2;
+                this.alpha = Math.random() * 0.5;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+            }
+            draw() {
+                ctx.fillStyle = `rgba(139, 92, 246, ${this.alpha})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            resize();
+            particles = Array.from({ length: 100 }, () => new Particle());
+            animate();
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        init();
+
+        // --- TYPEWRITER EFFECT ---
+        const textElement = document.getElementById("typewriter");
+        const words = ["Laravel Specialist.", "Backend Architect.", "Problem Solver.", "PHP Expert."];
+        let wordIdx = 0, charIdx = 0, isDeleting = false;
+
+        function type() {
+            const currentWord = words[wordIdx];
+            textElement.textContent = isDeleting ? currentWord.substring(0, charIdx--) : currentWord.substring(0, charIdx++);
+            let speed = isDeleting ? 50 : 120;
+            if (!isDeleting && charIdx > currentWord.length) { isDeleting = true; speed = 2500; }
+            else if (isDeleting && charIdx < 0) { isDeleting = false; wordIdx = (wordIdx + 1) % words.length; speed = 500; }
+            setTimeout(type, speed);
+        }
+
+        // --- REVEAL ON SCROLL ---
+        function reveal() {
+            document.querySelectorAll(".reveal").forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add("active");
+            });
+        }
+
+        window.addEventListener("scroll", reveal);
+        document.addEventListener("DOMContentLoaded", () => { type(); reveal(); });
+    </script>
+</body>
+</html>
